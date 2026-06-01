@@ -85,6 +85,14 @@
         color: var(--muted);
       }
 
+      .lead-cn {
+        max-width: 760px;
+        margin-top: 14px;
+        font-size: 1rem;
+        line-height: 1.85;
+        color: var(--ink);
+      }
+
       .hero-grid,
       .feature-grid,
       .scenario-grid,
@@ -239,6 +247,27 @@
         margin-top: 18px;
       }
 
+      .lang-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .lang-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 132px;
+        padding: 11px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.76);
+        color: var(--ink);
+        text-decoration: none;
+        font: 700 13px/1 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      }
+
       .cta {
         padding: 24px;
         border-radius: 22px;
@@ -277,6 +306,16 @@
           AWS EC2, and Aliyun ECS safely. It does the boring but critical work well: preflight checks, access-path
           diagnosis, deployment validation, and clear handoffs when humans must step in.
         </p>
+        <p class="lead-cn">
+          一个面向 Codex、OpenClaw、Claude Code 的通用云主机运维 skill。它专注于在真实授权边界内，安全处理
+          Linux 实例、AWS EC2、阿里云 ECS 的连接、诊断、部署与验收，并在被权限、审批、白名单或网络路径卡住时，
+          明确告诉你下一步该怎么做。
+        </p>
+
+        <div class="lang-links">
+          <a href="../README.md">Readme EN</a>
+          <a href="../README.zh-CN.md">中文说明</a>
+        </div>
 
         <div class="inline-list">
           <span class="pill">Linux / SSH</span>
@@ -307,6 +346,27 @@
               <span>If the job hits MFA, SSO, approval gates, allowlists, or read-only boundaries, the skill stops cleanly and returns the smallest actionable next step.</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-head">
+          <h2>中文简介</h2>
+          <p>给中文读者的一屏说明：这个项目解决什么问题，为什么可信，适合放在什么工作流里。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <h3>它解决什么问题</h3>
+            <p>很多 agent 在云主机场景里不是不会写命令，而是会在错误的机器、错误的端口、错误的权限前提下过早执行。这个项目先做预检，再做探测，再做最小可验证动作。</p>
+          </article>
+          <article class="feature">
+            <h3>它为什么有价值</h3>
+            <p>它把“操作成功”从一句模糊的话，拆成了可验证的状态、证据和下一步，特别适合部署验收、共享环境排障、受限访问诊断这类真实工作。</p>
+          </article>
+          <article class="feature">
+            <h3>它不会做什么</h3>
+            <p>它不会绕过 MFA、SSO、审批、验证码、最小权限或白名单限制。遇到这些边界时，它会停下来，并把阻塞点描述清楚。</p>
+          </article>
         </div>
       </section>
 

@@ -1,5 +1,7 @@
 # Cloud Instance Ops
 
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
 Operate cloud instances safely through SSH and official cloud CLIs, with clear guardrails for access constraints, deployment checks, and blocked-state handoffs.
 
 `cloud-instance-ops` is a reusable skill package for Codex, OpenClaw, and Claude Code. It helps agents handle routine cloud instance work without pretending that MFA, SSO, allowlists, bastions, or missing permissions do not exist.
