@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Instance Ops</title>
+    <style>
+      :root {
+        --bg: #f6f1e8;
+        --paper: rgba(255, 252, 246, 0.88);
+        --ink: #17211f;
+        --muted: #5f685f;
+        --line: rgba(23, 33, 31, 0.12);
+        --accent: #0f6a52;
+        --accent-soft: #d7ece3;
+        --warn: #9a4f2e;
+        --shadow: 0 18px 48px rgba(23, 33, 31, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        background:
+          radial-gradient(circle at top left, rgba(15, 106, 82, 0.12), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(154, 79, 46, 0.12), transparent 24%),
+          linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 72px;
+      }
+
+      .hero,
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+      }
+
+      .hero {
+        padding: 28px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font: 600 13px/1.1 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: clamp(2.7rem, 6vw, 5.2rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      .lead {
+        max-width: 760px;
+        margin-top: 18px;
+        font-size: clamp(1.05rem, 2vw, 1.3rem);
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .hero-grid,
+      .feature-grid,
+      .scenario-grid,
+      .footer-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.45fr 0.95fr;
+        margin-top: 28px;
+      }
+
+      .metric,
+      .feature,
+      .scenario,
+      .code-card,
+      .timeline,
+      .boundary {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .metric {
+        padding: 20px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 2.2rem;
+        line-height: 1;
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .feature-grid,
+      .scenario-grid,
+      .footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .section {
+        margin-top: 24px;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        letter-spacing: -0.03em;
+      }
+
+      .section-head p {
+        max-width: 520px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .feature,
+      .scenario,
+      .boundary,
+      .code-card,
+      .timeline {
+        padding: 20px;
+      }
+
+      .feature h3,
+      .scenario h3,
+      .boundary h3,
+      .timeline h3,
+      .code-card h3 {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+      }
+
+      .feature p,
+      .scenario p,
+      .boundary p,
+      .timeline p,
+      li {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .timeline ol,
+      .boundary ul {
+        margin: 14px 0 0;
+        padding-left: 18px;
+      }
+
+      code,
+      pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      }
+
+      pre {
+        margin: 14px 0 0;
+        padding: 16px;
+        border-radius: 16px;
+        overflow: auto;
+        background: #16211f;
+        color: #edf6f2;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .inline-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        font: 600 13px/1.1 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      }
+
+      .accent {
+        color: var(--accent);
+      }
+
+      .warn {
+        color: var(--warn);
+      }
+
+      .footer-grid {
+        margin-top: 18px;
+      }
+
+      .cta {
+        padding: 24px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #113b32 0%, #0f6a52 100%);
+        color: #f4f8f6;
+      }
+
+      .cta p {
+        margin-top: 10px;
+        color: rgba(244, 248, 246, 0.82);
+        line-height: 1.7;
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid,
+        .feature-grid,
+        .scenario-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <span class="eyebrow">Safe SSH / Cloud CLI Skill</span>
+        <h1>Cloud Instance Ops</h1>
+        <p class="lead">
+          A reusable skill package for Codex, OpenClaw, and Claude Code that helps agents operate Linux instances,
+          AWS EC2, and Aliyun ECS safely. It does the boring but critical work well: preflight checks, access-path
+          diagnosis, deployment validation, and clear handoffs when humans must step in.
+        </p>
+
+        <div class="inline-list">
+          <span class="pill">Linux / SSH</span>
+          <span class="pill">AWS EC2</span>
+          <span class="pill">Aliyun ECS</span>
+          <span class="pill">Bastion / ProxyJump</span>
+          <span class="pill">Model Deployment</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="stack">
+            <div class="metric">
+              <strong>5 status types</strong>
+              <span>Respond with <code>ok</code>, <code>blocked</code>, <code>denied</code>, <code>needs_user</code>, or <code>unsupported</code> instead of fuzzy troubleshooting prose.</span>
+            </div>
+            <div class="metric">
+              <strong>Read-only first</strong>
+              <span>Probe reachability, identity, ports, binaries, and credentials before any mutation. This keeps production surprises and shared-host mistakes down.</span>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="metric">
+              <strong>Single-run before serving</strong>
+              <span>For model deployment, it verifies the core command first, then the HTTP layer, then the output artifact, then repeatability.</span>
+            </div>
+            <div class="metric">
+              <strong>Human handoff built in</strong>
+              <span>If the job hits MFA, SSO, approval gates, allowlists, or read-only boundaries, the skill stops cleanly and returns the smallest actionable next step.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-head">
+          <h2>Why this project matters</h2>
+          <p>Most agent workflows break on real infrastructure because access is partial, environments are messy, and “service started” is mistaken for success. This project is built for that reality.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <h3>Operate within the real boundary</h3>
+            <p>No pretending that the agent can bypass MFA, SSO, captcha, approval, private routing, or least-privilege policy. It works with those constraints instead of hiding them.</p>
+          </article>
+          <article class="feature">
+            <h3>Make failure legible</h3>
+            <p>The helper scripts turn ambiguous command output into a stable contract. That makes it easier to resume work across threads, teammates, and agent runtimes.</p>
+          </article>
+          <article class="feature">
+            <h3>Validate what users actually care about</h3>
+            <p class="accent">Ports listening are not enough.</p>
+            <p>The deployment path checks requests, artifacts, and repeated runs so the final answer reflects product reality, not just process state.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-head">
+          <h2>What it helps with</h2>
+          <p>Designed for the recurring work that shows up in cloud instance operations, exam environments, shared GPU hosts, and “please just tell me why this deployment is blocked” tasks.</p>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario">
+            <h3>Access diagnosis</h3>
+            <p>Probe SSH, bastion paths, VPN needs, IP allowlists, expired cloud sessions, and missing local binaries before wasting time on the wrong hypothesis.</p>
+          </article>
+          <article class="scenario">
+            <h3>Routine instance operations</h3>
+            <p>Inspect processes, ports, services, and logs. For cloud-level actions, prefer official AWS and Aliyun CLI paths where instance state matters.</p>
+          </article>
+          <article class="scenario">
+            <h3>Model deployment acceptance</h3>
+            <p>Run one minimal inference first, then bring up the API, then verify example requests, output files, and repeatability before claiming success.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-head">
+          <h2>Core workflow</h2>
+          <p>A small sequence that keeps agents from making risky assumptions too early.</p>
+        </div>
+        <div class="footer-grid">
+          <article class="timeline">
+            <h3>1. Preflight</h3>
+            <p>Check binaries, credentials, referenced files, restrictions, and optional port reachability.</p>
+          </article>
+          <article class="timeline">
+            <h3>2. Probe</h3>
+            <p>Test SSH or the smallest cloud CLI query that answers the question without mutation.</p>
+          </article>
+          <article class="timeline">
+            <h3>3. Execute and verify</h3>
+            <p>Confirm target identity first, then do the requested action, then validate the user-facing result.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-head">
+          <h2>Quick signal from the scripts</h2>
+          <p>These helpers make the project immediately usable, even outside a full agent runtime.</p>
+        </div>
+        <div class="footer-grid">
+          <article class="code-card">
+            <h3><code>preflight.py</code></h3>
+            <p>Local checks for tools, credentials, file paths, restrictions, and optional network reachability.</p>
+            <pre>python3 scripts/preflight.py \
+  --cloud generic \
+  --action inspect \
+  --host 10.0.0.8 \
+  --check-port</pre>
+          </article>
+          <article class="code-card">
+            <h3><code>ssh_probe.py</code></h3>
+            <p>Non-destructive SSH connectivity and auth test before touching the target machine.</p>
+            <pre>python3 scripts/ssh_probe.py \
+  --host 10.0.0.8 \
+  --user ubuntu \
+  --identity-file ~/.ssh/prod.pem</pre>
+          </article>
+          <article class="code-card">
+            <h3><code>normalize_result.py</code></h3>
+            <p>Turn raw command output into a stable status contract that other agents and operators can act on.</p>
+            <pre>{
+  "status": "blocked",
+  "reason": "The current environment cannot complete the command with the available network or credentials.",
+  "next_step": "Fix the access path and retry."
+}</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-head">
+          <h2>Boundaries are a feature</h2>
+          <p>The project is deliberately opinionated about where automation should stop.</p>
+        </div>
+        <div class="footer-grid">
+          <article class="boundary">
+            <h3>What it will do</h3>
+            <ul>
+              <li>Prefer read-only checks before mutations.</li>
+              <li>Use official cloud CLIs for cloud-level lifecycle actions.</li>
+              <li>Return evidence and next steps when blocked.</li>
+            </ul>
+          </article>
+          <article class="boundary">
+            <h3>What it will not do</h3>
+            <ul>
+              <li class="warn">Bypass MFA, SSO, approval, captcha, or allowlist controls.</li>
+              <li class="warn">Call a deployment successful just because the process is running.</li>
+              <li class="warn">Blindly mutate shared runtimes without target identity checks.</li>
+            </ul>
+          </article>
+          <article class="cta">
+            <h3>Open the repo, understand it fast, use it safely.</h3>
+            <p>This homepage is designed to explain the value in one screen and help teams adopt the skill without reading every internal note first.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
